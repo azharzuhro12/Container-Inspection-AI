@@ -1,0 +1,97 @@
+# Maritime Container Inspection AI - Finalized Dual-YOLOv8 Experiment Configuration
+project:
+  name: maritime-container-inspection-ai
+  seed: 42
+  version: "1.0.0"
+
+classes:
+  damage:
+    - dent
+    - hole
+    - rust
+  bic:
+    - bic_code
+
+yolo:
+  # Selected production damage model (best mAP@50 & 139.25 FPS on test split)
+  baseline:
+    name: yolov8n_damage_640
+    model: yolov8n.pt
+    imgsz: 640
+    epochs: 50
+    batch: 16
+    optimizer: auto
+    lr0: 0.01
+    augmentation:
+      hsv_h: 0.015
+      hsv_s: 0.7
+      hsv_v: 0.4
+      degrees: 0.0
+      translate: 0.1
+      scale: 0.5
+      fliplr: 0.5
+      mosaic: 1.0
+      mixup: 0.0
+      erasing: 0.0
+  # Optional larger YOLOv8 variant for ablation
+  tuned_maritime:
+    name: yolov8s_damage_maritime_640
+    model: yolov8s.pt
+    imgsz: 640
+    epochs: 60
+    batch: 16
+    optimizer: AdamW
+    lr0: 0.002
+    cos_lr: true
+    weight_decay: 0.0005
+    augmentation:
+      hsv_h: 0.015
+      hsv_s: 0.65
+      hsv_v: 0.45
+      degrees: 5.0
+      translate: 0.1
+      scale: 0.5
+      fliplr: 0.5
+      mosaic: 1.0
+      mixup: 0.0
+      erasing: 0.0
+  # Dedicated single-class BIC code localizer (mAP@50 = 0.9983, 155.70 FPS)
+  bic_detector:
+    name: yolov8n_bic_640
+    model: yolov8n.pt
+    imgsz: 640
+    epochs: 30
+    batch: 16
+    optimizer: auto
+    lr0: 0.01
+    augmentation:
+      degrees: 8.0
+      fliplr: 0.0   # Never horizontally flip BIC text
+      mosaic: 0.8
+      mixup: 0.0
+      erasing: 0.0
+
+ocr:
+  engine: easyocr
+  languages: ["en"]
+  allowlist: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+  clahe_clip_limit: 2.5
+  clahe_tile_grid_size: [8, 8]
+  min_confidence: 0.35
+
+regression:
+  seed: 42
+  test_size: 0.2
+  models:
+    - ridge
+    - random_forest
+    - lightgbm
+  class_weights:
+    dent: 1.2
+    rust: 1.0
+    hole: 2.5
+    structural_damage: 3.0
+    scratch: 0.5
+  suitability_thresholds:
+    layak_muat_max: 20.0
+    inspeksi_manual_max: 50.0

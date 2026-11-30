@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local raw datasets, demo media, local SQLite DB & large zips
+data/raw/
+data/processed/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+Container Defect Detection*/
+hasil/
+*.zip
+runs/
+
+# Keep lightweight trained weights & docs (exclude large/temp exports)
+weights/*.onnx
+!weights/README.md
+!weights/severity_model.joblib
+
+# Logs & temporary files
+*.log
+out.jpg
+out.json
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+.env

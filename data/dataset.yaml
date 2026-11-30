@@ -1,0 +1,17 @@
+# Ultralytics YOLO Dataset Configuration
+# Maritime Container Damage & BIC Code Detection
+
+path: ../data/processed/maritime_container_dataset
+train: images/train
+val: images/val
+test: images/test
+
+nc: 6
+names:
+  0: dent
+  1: rust
+  2: hole
+  3: structural_damage
+  4: scratch
+  5: bic_code
+

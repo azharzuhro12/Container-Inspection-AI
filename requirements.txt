@@ -1,0 +1,33 @@
+# Core Vision & Deep Learning
+ultralytics==8.3.50
+torch==2.5.1
+torchvision==0.20.1
+opencv-python-headless==4.10.0.84
+Pillow==11.0.0
+
+# OCR
+easyocr==1.7.2
+
+# Tabular ML & Severity Regression
+numpy==2.1.3
+pandas==2.2.3
+scikit-learn==1.6.0
+lightgbm==4.5.0
+joblib==1.4.2
+
+# Visualization, REST API & Web UI
+fastapi==0.115.6
+uvicorn==0.34.0
+python-multipart==0.0.20
+httpx==0.28.1
+streamlit==1.40.2
+matplotlib==3.9.2
+
+# Configuration & Data Utilities
+PyYAML==6.0.2
+roboflow==1.1.49
+kaggle==1.6.17
+
+# Testing
+pytest==8.3.4
+

@@ -1,0 +1,15 @@
+{
+  "total_images": 4043,
+  "corrupt_images_count": 0,
+  "duplicate_images_count": 193,
+  "missing_labels_count": 0,
+  "empty_labels_count": 0,
+  "malformed_boxes_count": 0,
+  "class_distribution": {
+    "dent": 3621,
+    "hole": 543,
+    "rust": 6271
+  },
+  "bbox_area_mean": 0.05366,
+  "bbox_area_median": 0.01281
+}

@@ -1,0 +1,5 @@
+task,experiment,model,imgsz,epochs,mAP50,mAP50_95,precision,recall,latency_ms,fps,train_time_s,selected
+damage,yolov8n_damage_640,yolov8n.pt,640,50,0.3824,0.2172,0.6798,0.3662,7.18,139.25,1877.5,yes
+damage,yolo11s_ablation_640,yolo11s.pt,640,80,0.376,0.1728,0.5925,0.3593,13.83,72.31,4841.7,no
+damage,yolo11m_ablation_960,yolo11m.pt,960,60,0.3188,0.1576,0.4874,0.3331,77.28,12.94,8660.4,no
+bic_code,yolov8n_bic_640,yolov8n.pt,640,30,0.9983,0.827,0.9988,0.9986,6.42,155.7,1373.1,yes

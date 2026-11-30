@@ -1,0 +1,4 @@
+model,mae,rmse,r2
+lightgbm,1.1287,1.6649,0.9956
+random_forest,2.0012,2.9343,0.9864
+ridge,7.5777,9.5883,0.8544

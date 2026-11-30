@@ -1,0 +1,25 @@
+{
+  "best_model": "lightgbm",
+  "best_mae": 1.8319,
+  "model_path": "weights/severity_model.joblib",
+  "comparison": [
+    {
+      "model": "ridge",
+      "mae": 4.1973,
+      "rmse": 6.4229,
+      "r2": 0.9694
+    },
+    {
+      "model": "random_forest",
+      "mae": 2.0389,
+      "rmse": 2.7692,
+      "r2": 0.9943
+    },
+    {
+      "model": "lightgbm",
+      "mae": 1.8319,
+      "rmse": 2.472,
+      "r2": 0.9955
+    }
+  ]
+}
