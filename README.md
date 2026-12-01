@@ -22,21 +22,25 @@ Operasional gerbang terminal peti kemas (*gate-in / gate-out*) secara tradisiona
 
 ## 2. Demo & Visual Results
 
-### A. Demo Video Inspeksi Real-Time (GIF)
+### A. Demo Video (GIF)
 
-| Kontainer Abu-abu — Kerusakan Berat (`Tidak Layak Muat`) | Kontainer Biru — Penyok Dinding (`Perlu Inspeksi Manual`) | Kontainer Magenta — Penyok Close-Up (`Perlu Inspeksi Manual`) |
-| :---: | :---: | :---: |
-| ![Demo Video 1](assets/demo/demo_video_1.gif) | ![Demo Video 2](assets/demo/demo_video_2.gif) | ![Demo Video 3](assets/demo/demo_video_3.gif) |
+<table>
+  <tr>
+    <td><img src="assets/demo/demo_video_1.gif" alt="Demo Video 1" width="100%"/></td>
+    <td><img src="assets/demo/demo_video_2.gif" alt="Demo Video 2" width="100%"/></td>
+    <td><img src="assets/demo/demo_video_3.gif" alt="Demo Video 3" width="100%"/></td>
+  </tr>
+</table>
 
-### B. Demo Deteksi Gambar (Kerusakan `dent` & `rust`)
+### B. Demo Gambar
 
-| Penyok Dinding Samping (Kontainer Biru) | Penyok Dalam Close-Up (`dent 0.75`) | Korosi / Karat Berat (`rust 0.54`) |
-| :---: | :---: | :---: |
-| ![Demo Gambar 1](assets/demo/demo_img_1.jpg) | ![Demo Gambar 2](assets/demo/demo_img_2.jpg) | ![Demo Gambar 3](assets/demo/demo_img_3.jpg) |
-
-### C. Ringkasan 3 Skenario Uji (Termasuk Validasi Kode BIC ISO 6346 `VALID`)
-
-![Demo Showcase](experiments/demo_showcase.png)
+<table>
+  <tr>
+    <td><img src="assets/demo/demo_img_1.jpg" alt="Demo Gambar 1" width="100%"/></td>
+    <td><img src="assets/demo/demo_img_2.jpg" alt="Demo Gambar 2" width="100%"/></td>
+    <td><img src="assets/demo/demo_img_3.jpg" alt="Demo Gambar 3" width="100%"/></td>
+  </tr>
+</table>
 
 ---
 
@@ -149,12 +153,14 @@ Maritime-Container-Inspection-AI/
 │   ├── __init__.py
 │   ├── schemas.py                  # Kontrak Pydantic v2 (TOS/GOS JSON)
 │   └── main.py                     # FastAPI REST Service (/health, /inspect, /validate-bic, /history)
+├── assets/
+│   └── demo/                       # GIF video demo & gambar hasil deteksi untuk README
 ├── configs/
 │   └── experiment_config.yaml      # Hyperparameter & seed reproduksibel (Dual-YOLOv8 + LightGBM)
 ├── data/
-│   ├── download_data.py            # Utilitas unduh dataset & sample generator
-│   ├── eda.py                      # Skrip audit kualitas dataset YOLO (MD5, corrupt, bbox stats)
-│   └── dataset.yaml                # Konfigurasi kelas YOLO
+│   ├── dataset.yaml                # Konfigurasi kelas YOLO
+│   ├── download_data.py            # Utilitas unduh dataset
+│   └── eda.py                      # Skrip audit kualitas dataset YOLO (MD5, corrupt, bbox stats)
 ├── experiments/                    # Hasil metrik CSV/JSON & grafik evaluasi aktual
 ├── notebooks/
 │   ├── 01_eda_and_data_cleaning.ipynb

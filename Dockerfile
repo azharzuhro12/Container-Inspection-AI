@@ -24,3 +24,4 @@ EXPOSE 8000 8501
 # Default: run production FastAPI TOS/GOS REST API
 # Override command for Streamlit UI: streamlit run app.py --server.port=8501 --server.address=0.0.0.0
 CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
