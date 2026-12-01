@@ -22,13 +22,21 @@ Operasional gerbang terminal peti kemas (*gate-in / gate-out*) secara tradisiona
 
 ## 2. Demo & Visual Results
 
-Cuplikan hasil inferensi **Dual-YOLOv8 (`best_damage.pt` + `best_bic.pt`) + EasyOCR + LightGBM** pada 3 skenario uji nyata (*Kerusakan Berat*, *Normal Tanpa Kerusakan*, dan *Kerusakan + Kode BIC ISO 6346 `VALID`*):
+### A. Demo Video Inspeksi Real-Time (GIF)
+
+| Kontainer Abu-abu — Kerusakan Berat (`Tidak Layak Muat`) | Kontainer Biru — Penyok Dinding (`Perlu Inspeksi Manual`) | Kontainer Magenta — Penyok Close-Up (`Perlu Inspeksi Manual`) |
+| :---: | :---: | :---: |
+| ![Demo Video 1](assets/demo/demo_video_1.gif) | ![Demo Video 2](assets/demo/demo_video_2.gif) | ![Demo Video 3](assets/demo/demo_video_3.gif) |
+
+### B. Demo Deteksi Gambar (Kerusakan `dent` & `rust`)
+
+| Penyok Dinding Samping (Kontainer Biru) | Penyok Dalam Close-Up (`dent 0.75`) | Korosi / Karat Berat (`rust 0.54`) |
+| :---: | :---: | :---: |
+| ![Demo Gambar 1](assets/demo/demo_img_1.jpg) | ![Demo Gambar 2](assets/demo/demo_img_2.jpg) | ![Demo Gambar 3](assets/demo/demo_img_3.jpg) |
+
+### C. Ringkasan 3 Skenario Uji (Termasuk Validasi Kode BIC ISO 6346 `VALID`)
 
 ![Demo Showcase](experiments/demo_showcase.png)
-
-Contoh prediksi tambahan pada *test split* independen:
-
-![Sample Predictions](experiments/sample_predictions.png)
 
 ---
 
