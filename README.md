@@ -16,7 +16,7 @@ Operasional gerbang terminal peti kemas (*gate-in / gate-out*) secara tradisiona
 2. **Kesalahan Pencatatan Identitas Peti Kemas (BIC Code):** Pencatatan manual kode 11 karakter rentan salah ketik (*human error*) yang dapat mengganggu akurasi *manifest* dan *stowage planning* (seperti ekosistem **iStow** / **TOS**).
 3. **Subjektivitas Penilaian Keparahan:** Tidak adanya skor kuantitatif membuat keputusan kelayakan muat berbeda antar petugas.
 
-**Maritime Container Inspection AI** adalah sistem **Computer Vision End-to-End** berbasis **Dual-YOLOv8 + OpenCV + EasyOCR (ISO 6346) + LightGBM** yang mengotomatisasi lokalisasi kerusakan, verifikasi matematis nomor peti kemas sesuai standar internasional **ISO 6346**, serta estimasi **Skor Keparahan (0–100)** dan rekomendasi kelayakan muat secara konsisten.
+**Container Inspection AI** adalah sistem **Computer Vision End-to-End** berbasis **Dual-YOLOv8 + OpenCV + EasyOCR (ISO 6346) + LightGBM** yang mengotomatisasi lokalisasi kerusakan, verifikasi matematis nomor peti kemas sesuai standar internasional **ISO 6346**, serta estimasi **Skor Keparahan (0–100)** dan rekomendasi kelayakan muat secara konsisten.
 
 ---
 
@@ -132,8 +132,8 @@ Disarankan menggunakan **Conda** dengan **Python 3.11**:
 git clone https://github.com/azharzuhro12/Container-Inspection-AI.git
 cd Container-Inspection-AI
 
-conda create -n maritime-ai python=3.11 -y
-conda activate maritime-ai
+conda create -n container-ai python=3.11 -y
+conda activate container-ai
 pip install -r requirements.txt
 ```
 
@@ -298,13 +298,13 @@ uvicorn api.main:app --host 0.0.0.0 --port 8000
 ### B. Deployment dengan Docker
 ```bash
 # Build image
-docker build -t maritime-container-inspection-ai .
+docker build -t container-inspection-ai .
 
 # Jalankan FastAPI REST API (port 8000)
-docker run -p 8000:8000 maritime-container-inspection-ai
+docker run -p 8000:8000 container-inspection-ai
 
 # Atau jalankan Streamlit Web UI (port 8501)
-docker run -p 8501:8501 maritime-container-inspection-ai \
+docker run -p 8501:8501 container-inspection-ai \
   streamlit run app.py --server.port=8501 --server.address=0.0.0.0
 ```
 
