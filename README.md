@@ -1,4 +1,4 @@
-# Maritime Container Inspection AI
+# Container Inspection AI
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
 ![YOLOv8](https://img.shields.io/badge/Detection-Dual--YOLOv8n-00FFFF)
@@ -129,8 +129,8 @@ flowchart TB
 Disarankan menggunakan **Conda** dengan **Python 3.11**:
 
 ```bash
-git clone https://github.com/azharzuhro12/Maritime-Container-Inspection-AI.git
-cd Maritime-Container-Inspection-AI
+git clone https://github.com/azharzuhro12/Container-Inspection-AI.git
+cd Container-Inspection-AI
 
 conda create -n maritime-ai python=3.11 -y
 conda activate maritime-ai
@@ -148,7 +148,7 @@ pytest -v
 ## 8. Project Structure
 
 ```text
-Maritime-Container-Inspection-AI/
+Container-Inspection-AI/
 ├── api/
 │   ├── __init__.py
 │   ├── schemas.py                  # Kontrak Pydantic v2 (TOS/GOS JSON)
